@@ -1,5 +1,5 @@
 CC=gcc
-CFLAGS=-Wall -Wextra -Iinclude
+CFLAGS=-std=c11 -Wall -Wextra -Wpedantic -Iinclude
 SRC=src/main.c src/shell.c src/builtins.c
 OBJ=$(SRC:.c=.o)
 TARGET=mini_shell
@@ -11,3 +11,8 @@ $(TARGET): $(OBJ)
 
 clean:
 	rm -f $(OBJ) $(TARGET)
+
+test: $(TARGET)
+	sh tests/smoke.sh
+
+.PHONY: all clean test

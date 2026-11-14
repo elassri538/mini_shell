@@ -7,19 +7,30 @@
 
 #define MAX_CMD 1024
 
-void afficher_prompt() {
+void afficher_prompt(void) {
     printf("mini-shell> ");
+    fflush(stdout);
 }
 
-void lire_et_executer_commande() {
+int lire_et_executer_commande(void) {
     char commande[MAX_CMD];
     if (!fgets(commande, MAX_CMD, stdin)) {
-        return;
+        return 0;
     }
 
-    commande[strcspn(commande, "\n")] = '\0'; // Supprime le \n
+    char *fin = strchr(commande, '\n');
+    if (fin) {
+        *fin = '\0';
+    } else {
+        int c = getchar();
+        if (c != '\n' && c != EOF) {
+            do { c = getchar(); } while (c != '\n' && c != EOF);
+            fprintf(stderr, "Commande trop longue (1023 caractères maximum).\n");
+            return 1;
+        }
+    }
 
-    if (strlen(commande) == 0) return;
+    if (commande[0] == '\0') return 1;
 
     if (strcmp(commande, "exit") == 0) {
         printf("Au revoir !\n");
@@ -29,4 +40,5 @@ void lire_et_executer_commande() {
     } else {
         system(commande); // Exécute commande externe
     }
+    return 1;
 }

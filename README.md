@@ -10,11 +10,12 @@ Petit interpréteur de commandes réalisé en C pour pratiquer les entrées stan
 
 ## Compiler et lancer
 
-Prérequis : Linux ou environnement POSIX, GCC et Make.
+Prérequis : Linux, GCC et Make (`timeout` pour les tests).
 
 ```bash
 make
 ./mini_shell
+make test
 ```
 
 Exemple :
@@ -29,7 +30,8 @@ mini-shell> exit
 Au revoir !
 ```
 
-Pour supprimer les fichiers générés : `make clean`.
+Pour supprimer les fichiers générés : `make clean`. Les fichiers `.o` et
+l'exécutable sont ignorés par Git.
 
 ## Organisation
 
@@ -43,4 +45,9 @@ Pour supprimer les fichiers générés : `make clean`.
 
 ## Limites actuelles
 
-Ce projet est une démonstration pédagogique, pas un shell complet. Il ne gère pas lui-même les processus, pipelines, redirections, signaux ni historique ; les commandes externes sont confiées à `system()`. La fin de l'entrée standard n'interrompt pas encore la boucle principale. Les arguments de `cd` sont interprétés comme un seul chemin.
+Ce projet est une démonstration pédagogique, pas un shell complet. Il ne gère pas
+lui-même les processus, pipelines, redirections, signaux ni historique ; les
+commandes externes sont confiées à `system()` et utilisent donc le shell système.
+`cd` sans argument retourne dans `HOME`. Une entrée trop longue est rejetée
+au lieu d'être exécutée en plusieurs morceaux ; la fin de l'entrée standard
+arrête la boucle. Les arguments de `cd` sont interprétés comme un seul chemin.
